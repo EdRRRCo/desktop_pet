@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Nuitka build artifacts
+*.build/
+*.dist/
+*.onefile-build/
+
+# Generated executables (except checked-in release files)
+*.exe
+!releases/*.exe
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
