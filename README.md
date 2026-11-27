@@ -18,7 +18,7 @@
 
 在 `releases/` 目录下载第一版 Beta 程序：
 
-- `桌面宠物-Beta-v0.1.0.exe`
+- `luellue-DP-Beta-v0.1.0.exe`
 
 直接双击即可运行，无需安装 Python 环境。
 
