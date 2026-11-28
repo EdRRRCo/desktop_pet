@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-OUTPUT_NAME = "桌面宠物-Beta-v0.2.0.exe"
+OUTPUT_NAME = "luellue-DP-Beta-v0.2.0.exe"
 
 
 def main() -> int:
