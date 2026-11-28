@@ -16,3 +16,8 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

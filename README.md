@@ -5,10 +5,10 @@
 ## 功能
 
 - 在桌面底部自动走动
-- 呼吸、摇摆、倾斜与抖动动画
+- 待机、行走和睡眠帧动画
 - 拖动宠物并松手回落
 - 60 秒无操作后进入睡眠状态
-- 点击宠物触发弹跳和随机台词
+- 点击宠物触发点击帧动画、随机台词和连击生气状态
 - 透明气泡提示
 - 宠物区域可交互，透明区域鼠标穿透
 - 系统托盘菜单支持隐藏、显示和退出
@@ -18,12 +18,12 @@
 
 在 `releases/` 目录下载第一版 Beta 程序：
 
-- `luellue-DP-Beta-v0.1.0.exe`
+- `桌面宠物-Beta-v0.2.0.exe`
 
 直接双击即可运行，无需安装 Python 环境。
 
-- 文件大小：约 21.81 MB
-- SHA256：`4A2C7A69CF28AD0296EE7EABEA7426BFFB8F9E65226BE132CFFD6FC0DE5EB182`
+- 文件大小：约 21.23 MB
+- SHA256：`EA78FAB695C27CD0C5308F61E651A14A69D10C0D061D3E9369ACAFF2287A8900`
 
 Windows 可能提示未知发布者或安全警告，请确认程序来源后再运行。
 
@@ -43,33 +43,64 @@ Windows 可能提示未知发布者或安全警告，请确认程序来源后再
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install PySide6
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-运行时需要将以下资源与 `main.py` 放在同一目录：
+运行时需要保留以下资源：
 
 - `pet.png`
 - `tray_icon.png`
+- `assets/idle/*.png`
+- `assets/walk/*.png`
+- `assets/sleep/*.png`
+- `assets/clicked/*.png`
+- `assets/angry/*.png`
 
 ## 使用 Nuitka 打包
 
-项目已使用 Nuitka 和 PySide6 插件打包为 Windows 单文件程序：
+项目使用 Nuitka 和 PySide6 插件打包为 Windows 单文件程序：
 
 ```powershell
-python -m nuitka --standalone --onefile --windows-console-mode=disable --windows-icon-from-ico=tray_icon-64x64.ico --enable-plugin=pyside6 --include-data-files=pet.png=pet.png --include-data-files=tray_icon.png=tray_icon.png --output-filename="桌面宠物-Beta-v0.1.0.exe" main.py
+python -m pip install -r requirements.txt
+python -m pip install nuitka
+python build.py
 ```
+
+构建脚本会生成 `releases/桌面宠物-Beta-v0.2.0.exe`。
 
 ## 项目结构
 
 ```text
-main.py                 主程序与宠物逻辑
+main.py                 应用入口
+pet_window.py           宠物窗口、状态机、动画和交互
+ui/speech_bubble.py     气泡窗口
+ui/tray.py              系统托盘与菜单
 pet.png                 宠物素材
 tray_icon.png           系统托盘图标
 tray_icon-64x64.ico     Windows 程序图标
-PNG/                    原始图片资源
+assets/idle/             待机帧动画
+assets/walk/             行走帧动画
+assets/sleep/            睡眠帧动画
+assets/clicked/          普通点击帧动画
+assets/angry/            连击生气帧动画
 releases/               正式发布的 Beta 程序
+build.py                Nuitka 打包脚本
+config.py               动画、行为、气泡、资源和界面常量
+requirements.txt        运行依赖
 ```
+
+## 修改配置
+
+可修改 `config.py` 中的集中配置：
+
+- `BEHAVIOR`：睡眠、走动、下落和吸附参数
+- `ANIMATION`：帧率、定时器间隔和拖动偏移
+- `BUBBLE`：气泡尺寸、字体和显示时长
+- `WINDOW`：窗口尺寸和鼠标穿透阈值
+- `RESOURCE`：图片与帧动画资源路径
+- `UI`：托盘提示和菜单文案
+- `LINES`：随机台词
 
 ## Beta 已知限制
 
