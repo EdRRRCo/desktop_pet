@@ -1,9 +1,13 @@
+"""桌面宠物应用入口。"""
+
+from __future__ import annotations
+
 import sys
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
-from pet_window import PetWindow
+from pet import PetWindow
 
 
 def main() -> int:

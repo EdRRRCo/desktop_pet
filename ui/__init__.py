@@ -1,3 +1,6 @@
-from .speech_bubble import SpeechBubble
+"""界面辅助模块：气泡与系统托盘。"""
 
-__all__ = ["SpeechBubble"]
+from ui.speech_bubble import SpeechBubble
+from ui.tray import setup_tray
+
+__all__ = ["SpeechBubble", "setup_tray"]
